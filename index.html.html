@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Pal — Management Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1C2E42;
+    --accent: #C8A96E;
+    --accent-light: #E8D5A3;
+    --off-white: #F7F5F0;
+    --warm-white: #FDFCFA;
+    --text: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-muted: #888;
+    --border: rgba(13,27,42,0.1);
+    --border-strong: rgba(13,27,42,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 4rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(253,252,250,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(13,27,42,0.06); }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    text-decoration: none;
+    border: 1px solid var(--navy);
+    padding: 8px 20px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--navy); color: var(--warm-white); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+  }
+  .hero-left {
+    background: var(--navy);
+    padding: 8rem 5rem 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(200,169,110,0.06);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    color: #fff;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+  .hero-tagline {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 380px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--navy);
+    padding: 13px 28px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent-light); }
+  .btn-ghost {
+    display: inline-block;
+    color: rgba(255,255,255,0.7);
+    padding: 13px 28px;
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+  .hero-location {
+    margin-top: 4rem;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-right {
+    background: var(--off-white);
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--border);
+    border: 0.5px solid var(--border-strong);
+    margin-bottom: 2.5rem;
+  }
+  .metric-cell {
+    background: var(--warm-white);
+    padding: 2rem 1.75rem;
+  }
+  .metric-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--navy);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 400;
+  }
+  .hero-intro {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--text-mid);
+    font-weight: 300;
+  }
+  .hero-intro strong { font-weight: 500; color: var(--navy); }
+
+  /* SECTIONS */
+  section { padding: 7rem 0; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 4rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .section-num {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    color: var(--navy);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .section-line {
+    flex: 1;
+    height: 0.5px;
+    background: var(--border-strong);
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--warm-white); }
+  .exp-grid { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 0.5px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .exp-item.visible { opacity: 1; transform: translateY(0); }
+  .exp-meta {}
+  .exp-period {
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .exp-company {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .exp-location {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .exp-content {}
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .exp-desc {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+  .exp-outcomes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .outcome-tag {
+    font-size: 12px;
+    padding: 5px 12px;
+    background: var(--off-white);
+    color: var(--navy);
+    border-radius: 2px;
+    font-weight: 400;
+    border: 0.5px solid var(--border-strong);
+    letter-spacing: 0.01em;
+  }
+
+  /* PROJECT */
+  #projects { background: var(--off-white); }
+  .project-card {
+    background: var(--warm-white);
+    border: 0.5px solid var(--border-strong);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .project-left {
+    background: var(--navy);
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .project-tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .project-client {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .project-right { padding: 4rem; display: flex; flex-direction: column; gap: 2rem; }
+  .project-section-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .project-section-body {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.85;
+    font-weight: 300;
+  }
+  .project-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .project-bullets li {
+    font-size: 13.5px;
+    color: var(--text-mid);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .project-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 5px; height: 1px;
+    background: var(--accent);
+  }
+  .project-takeaway {
+    border-top: 0.5px solid var(--border);
+    padding-top: 1.5rem;
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--text-mid);
+    font-family: 'DM Serif Display', serif;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--warm-white); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 0.5px solid var(--border-strong);
+  }
+  .skill-cell {
+    background: var(--warm-white);
+    padding: 2.5rem 2rem;
+  }
+  .skill-icon {
+    width: 32px; height: 32px;
+    background: var(--navy);
+    border-radius: 2px;
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .skill-icon svg { width: 16px; height: 16px; fill: var(--accent); }
+  .skill-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .skill-detail {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* BEYOND */
+  #beyond { background: var(--off-white); }
+  .beyond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); }
+  .beyond-card {
+    background: var(--warm-white);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .beyond-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    color: var(--off-white);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .beyond-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .beyond-body {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.85;
+    font-weight: 300;
+  }
+  .beyond-badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    border: 0.5px solid var(--accent);
+    padding: 5px 12px;
+    border-radius: 2px;
+    margin-top: 0.5rem;
+    width: fit-content;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--navy);
+    padding: 7rem 0;
+  }
+  #contact .container { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .contact-left {}
+  .contact-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .contact-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 360px;
+  }
+  .contact-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 0.5px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+    font-weight: 300;
+  }
+  .contact-link:hover { border-color: var(--accent); color: #fff; background: rgba(200,169,110,0.05); }
+  .contact-link-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 2px;
+    font-weight: 400;
+  }
+  .contact-link-value { font-size: 14px; }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { width: 14px; height: 14px; fill: var(--accent); }
+
+  footer {
+    background: #080F16;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p { font-size: 12px; color: rgba(255,255,255,0.2); letter-spacing: 0.04em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s 0.1s both; }
+  .hero-name { animation: fadeUp 0.6s 0.2s both; }
+  .hero-tagline { animation: fadeUp 0.6s 0.35s both; }
+  .hero-actions { animation: fadeUp 0.6s 0.5s both; }
+  .hero-location { animation: fadeUp 0.6s 0.65s both; }
+  .metric-cell { animation: fadeUp 0.5s both; }
+  .metric-cell:nth-child(1) { animation-delay: 0.3s; }
+  .metric-cell:nth-child(2) { animation-delay: 0.4s; }
+  .metric-cell:nth-child(3) { animation-delay: 0.5s; }
+  .metric-cell:nth-child(4) { animation-delay: 0.6s; }
+  .hero-intro { animation: fadeUp 0.6s 0.7s both; }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-right { padding: 3rem 2rem; }
+    .container { padding: 0 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .beyond-grid { grid-template-columns: 1fr; }
+    #contact .container { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Sanjana Pal</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#beyond">Beyond Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Management Consultant · Dublin</p>
+    <h1 class="hero-name">Sanjana<br><em>Pal</em></h1>
+    <p class="hero-tagline">Operations professional transitioning into management consulting — bringing four years of precision, process improvement, and data-backed decision making to the consulting world.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View my work</a>
+      <a href="#contact" class="btn-ghost">Download CV</a>
+    </div>
+    <p class="hero-location">📍 Dublin · MSc Management Consultancy, UCD Smurfit 2026</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-metrics">
+      <div class="metric-cell">
+        <div class="metric-num">4+</div>
+        <div class="metric-label">Years experience</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">99.8%</div>
+        <div class="metric-label">Payroll accuracy</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">800</div>
+        <div class="metric-label">Employee accounts</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-num">+60%</div>
+        <div class="metric-label">Engagement growth</div>
+      </div>
+    </div>
+    <p class="hero-intro">
+      From managing complex US payroll operations for <strong>hundreds of employees</strong>, to cutting document retrieval times by <strong>40%</strong>, to driving a <strong>60% surge</strong> in campaign engagement — my work sits at the intersection of operations, people, and growth.<br><br>
+      Currently completing my MSc at <strong>UCD Michael Smurfit Graduate Business School</strong>, formalising a problem-solving approach I've been applying instinctively for years.
+    </p>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-grid">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">2023 – Present</p>
+          <p class="exp-company">UCD Smurfit</p>
+          <p class="exp-location">Dublin, Ireland</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">MSc in Management Consultancy</h3>
+          <p class="exp-desc">Completing a postgraduate qualification in management consulting, combining strategic management, consulting skills and practice, organisational behaviour, and project management. Engaged in live client consulting projects including a competitive strategy and market positioning engagement for RSM Ireland.</p>
+          <div class="exp-outcomes">
+            <span class="outcome-tag">Strategic Analysis</span>
+            <span class="outcome-tag">Diagnostic Consulting</span>
+            <span class="outcome-tag">Live Client Projects</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">2021 – 2023</p>
+          <p class="exp-company">Paychex</p>
+          <p class="exp-location">India (US Payroll)</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Senior Payroll Analyst</h3>
+          <p class="exp-desc">Directed end-to-end US payroll operations across multiple client accounts spanning 500–800 employees. Achieved a 99.8% resolution rate within SLA and led post-implementation audits across 400+ complex cases per engagement. Acted as trusted advisor to clients navigating compliance requirements, tax regulations, and operational challenges.</p>
+          <div class="exp-outcomes">
+            <span class="outcome-tag">99.8% SLA accuracy</span>
+            <span class="outcome-tag">800 employee accounts</span>
+            <span class="outcome-tag">400+ compliance audits</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">2020 – 2021</p>
+          <p class="exp-company">CraveDigi Advisors</p>
+          <p class="exp-location">India</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Account Marketing Specialist</h3>
+          <p class="exp-desc">Spearheaded social media campaigns that elevated brand visibility by 45% and grew engagement by 60%. Tracked multi-channel analytics, identified underperforming segments, and implemented data-driven adjustments that improved ROI by 30%. Designed a client-referral programme with tiered incentives that drove a 35% increase in referral-generated leads.</p>
+          <div class="exp-outcomes">
+            <span class="outcome-tag">+60% engagement</span>
+            <span class="outcome-tag">+45% brand visibility</span>
+            <span class="outcome-tag">+35% referral leads</span>
+            <span class="outcome-tag">+30% ROI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-period">2019 – 2020</p>
+          <p class="exp-company">Deluxe</p>
+          <p class="exp-location">India</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Business Documentation Specialist</h3>
+          <p class="exp-desc">Managed end-to-end document lifecycle for 1,000+ client records, conducted compliance audits across 150+ client files, and served as primary liaison for 100+ monthly enquiries. Reduced document retrieval time by 40% and improved regulatory compliance by 30%.</p>
+          <div class="exp-outcomes">
+            <span class="outcome-tag">–40% retrieval time</span>
+            <span class="outcome-tag">+30% compliance</span>
+            <span class="outcome-tag">1,000+ client records</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item" style="border-bottom: none;">
+        <div class="exp-meta">
+          <p class="exp-period">2017 – 2019</p>
+          <p class="exp-company">Amazon</p>
+          <p class="exp-location">India</p>
+        </div>
+        <div class="exp-content">
+          <h3 class="exp-role">Catalog Specialist</h3>
+          <p class="exp-desc">Led weekly quality audits analysing 4,000+ ASIN listings across 15+ product categories. Designed training programmes for teams in India and Egypt and partnered cross-functionally on process improvement initiatives — developing an instinct for spotting inefficiencies in complex systems and using data to drive solutions.</p>
+          <div class="exp-outcomes">
+            <span class="outcome-tag">4,000+ ASINs audited</span>
+            <span class="outcome-tag">15+ product categories</span>
+            <span class="outcome-tag">Cross-regional training</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Featured Project</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="project-card">
+      <div class="project-left">
+        <div>
+          <p class="project-tag">Live Client Engagement · 2025–2026</p>
+          <h3 class="project-name">Competitive Strategy & Market Positioning</h3>
+        </div>
+        <p class="project-client">RSM Ireland — one of Ireland's top ten accounting and advisory firms and member of RSM International, the 6th largest assurance, tax, and consulting network globally. Delivered through UCD Smurfit's Diagnostic Techniques in Consulting module.</p>
+      </div>
+      <div class="project-right">
+        <div>
+          <p class="project-section-label">Scope of work</p>
+          <ul class="project-bullets">
+            <li>Competitor benchmarking against Grant Thornton, BDO, Mazars, and the Big Four across brand visibility, service innovation, and sector specialisation</li>
+            <li>Brand awareness assessment identifying perception gaps among target client segments</li>
+            <li>Addressable market analysis mapping the professional services landscape across audit, tax, and consulting</li>
+            <li>Strategic recommendations to enhance RSM Ireland's share of voice, differentiation, and client engagement strategy</li>
+          </ul>
+        </div>
+        <p class="project-takeaway">"This project sharpened my ability to translate market intelligence into actionable consulting recommendations under real client conditions — bridging structured analysis with practical, people-first strategy."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Core Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <p class="skill-name">Data Analysis & Reporting</p>
+        <p class="skill-detail">Multi-channel analytics, KPI tracking, SLA compliance monitoring, root-cause analysis, and data-driven recommendation development.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        </div>
+        <p class="skill-name">Process Improvement</p>
+        <p class="skill-detail">Workflow redesign, inefficiency identification, compliance auditing, and operational transformation across high-volume environments.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <p class="skill-name">Stakeholder Management</p>
+        <p class="skill-detail">Client liaison, cross-functional team leadership, structured communication, and stakeholder alignment in complex multi-party environments.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <p class="skill-name">Competitive Analysis</p>
+        <p class="skill-detail">Market landscape mapping, competitor benchmarking, brand positioning assessment, and addressable market analysis for B2B professional services.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <p class="skill-name">Strategy & Consulting</p>
+        <p class="skill-detail">Diagnostic frameworks, go-to-market strategy, recommendations development, and translating complex analysis into actionable client deliverables.</p>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <p class="skill-name">Compliance & Risk</p>
+        <p class="skill-detail">US payroll compliance, tax regulation advisory, regulatory audit management, and high-accuracy operations under strict SLA requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND WORK -->
+<section id="beyond">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Beyond Work</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="beyond-grid">
+      <div class="beyond-card">
+        <div class="beyond-num">12</div>
+        <h3 class="beyond-title">The Martial Artist</h3>
+        <p class="beyond-body">Over 12 years of competitive karate — not a casual hobby but a defining chapter. Competed at national level, earning silver medals at Senior Nationals, Inter Club Nationals, and Inter College Sports Fest. Karate taught me discipline, mental toughness, reading a situation, and adapting strategy in real time. The mat is where I learned that true confidence comes from thousands of hours of practice, not from talent alone.</p>
+        <span class="beyond-badge">Black Belt · 2nd Dan</span>
+      </div>
+      <div class="beyond-card">
+        <div class="beyond-num">∞</div>
+        <h3 class="beyond-title">The Dancer</h3>
+        <p class="beyond-body">My dance journey started the most unexpected way — I randomly enrolled in a workshop with no training and no expectations. What I found was transformative. Dance became my space to move freely, express without judgement, and be fully present. What brings the most joy is the community — beginners and experienced dancers creating incredible energy together. A reminder that the best breakthroughs happen when you let go of perfection.</p>
+        <span class="beyond-badge">Workshop dancer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-left">
+      <p class="contact-eyebrow">Let's connect</p>
+      <h2 class="contact-heading">Open to consulting &amp; operations roles in Dublin.</h2>
+      <p class="contact-sub">MSc Management Consultancy candidate at UCD Smurfit, graduating 2026. Available for full-time roles, internships, and project-based consulting engagements.</p>
+    </div>
+    <div class="contact-right">
+      <a href="mailto:sanjana@email.com" class="contact-link">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <div>
+          <p class="contact-link-label">Email</p>
+          <p class="contact-link-value">sanjana@email.com</p>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/sanjanapal" target="_blank" class="contact-link">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z M4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+        </div>
+        <div>
+          <p class="contact-link-label">LinkedIn</p>
+          <p class="contact-link-value">linkedin.com/in/sanjanapal</p>
+        </div>
+      </a>
+      <a href="#" class="contact-link">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <div>
+          <p class="contact-link-label">CV / Resume</p>
+          <p class="contact-link-value">Download PDF</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Sanjana Pal</p>
+  <p>MSc Management Consultancy · UCD Michael Smurfit Graduate Business School</p>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.exp-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
